@@ -25,6 +25,11 @@ class Settings(BaseSettings):
         env="DATABASE_NAME",
         default="fastapi_project_base",
     )
+    EXTERNAL_SERVICE_URL: str = Field(
+        env="EXTERNAL_SERVICE_URL",
+        default="http://mock.external-service/api/v1",
+    )
+
 
 
 settings = Settings()

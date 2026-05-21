@@ -132,6 +132,10 @@ def async_redis_client(request, monkeypatch):
 
     return redis_client
 
+@pytest.fixture
+def assert_all_responses_were_requested() -> bool:
+    return False
+
 
 @pytest.fixture(scope="function")
 def fastapi_test_client(
@@ -142,3 +146,9 @@ def fastapi_test_client(
         queries.sync_session = sync_db_session
 
         yield client
+
+
+pytest_plugins = [
+    "tests.fixtures.external_service_httpx",
+    "tests.fixtures.external_service_requests",
+]
